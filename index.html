@@ -1,0 +1,105 @@
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Koala Express | English Bus Tour</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153957;font: bold 18px 'Trebuchet MS',Arial,sans-serif;background:linear-gradient(#84dcfb,#e3faff 66%,#34cadd 66%,#8cf1e2 87%,#ffe4a0 87%);min-height:100svh}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 24%,#fff8ad 0 5vw,#ffffbb55 5.1vw 6vw,transparent 6.1vw),repeating-linear-gradient(175deg,transparent 0 22px,#ffffff40 23px 25px,transparent 26px 49px) 0 82%/100% 20% no-repeat;z-index:-1}
+header,main,.bar{display:flex;align-items:center;justify-content:space-between}header,main{width:min(94%,1030px);margin:auto}header{padding:26px 0;font-size:30px;font-weight:1000;letter-spacing:-1px}button,select{cursor:pointer;font:inherit;color:inherit;border:none;border-radius:17px;background:white;padding:13px 18px;box-shadow:0 4px #16345624}select,header button{font-size:16px}main{min-height:76svh;justify-content:center;gap:3%}aside{width:37%;text-align:center;align-self:center}aside svg{width:100%;display:block}#bubble{background:white;border-radius:22px;padding:17px;width:fit-content;margin:0 auto 15px;position:relative;box-shadow:0 5px #15436716}#bubble:after{content:'';position:absolute;bottom:-13px;left:46%;border:8px solid transparent;border-top:12px solid white}
+article{width:56%;background:#fff;border-radius:34px;padding:32px;box-shadow:0 9px #cde7ee,0 20px 40px #10507833;text-align:center;margin:15px 0 35px}.bar{font-size:16px;color:#42718b;gap:8px}#track{display:flex;gap:6px;margin:15px 0 30px}i{height:10px;flex:1;background:#e6f0f3;border-radius:9px}i.on{background:#19bf92}h1{font-size:clamp(29px,4vw,47px);margin:14px 0 28px;letter-spacing:-1px}#answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}#answers button{background:#f1f9ff;border:2px solid #cce5f6;box-shadow:0 4px #cce5f6;min-height:76px;font-size:20px;overflow-wrap:anywhere}button:enabled:hover{filter:brightness(.96);transform:translateY(-2px)}#answers .bad{background:#fff0df;border-color:#ffc886;box-shadow:0 4px #ffc886}#answers .good,.next{background:#18b788;color:white;border-color:#109a70;box-shadow:0 4px #109a70}#status{margin-top:24px;min-height:51px;display:grid;place-items:center;color:#296983;font-size:16px}.sound{padding:9px;background:#def6ff;color:#0978ae;vertical-align:middle;box-shadow:none;border-radius:50%;line-height:0}#ask{font-size:16px;color:#507691}dialog{border:none;border-radius:25px;color:inherit;width:min(94%,510px);max-height:80vh}dialog::backdrop{background:#14345477}summary{cursor:pointer;padding:15px}p{font-size:16px;font-weight:500}#koala{animation:bob 3s ease-in-out infinite;transform-origin:0px 85px}@keyframes bob{50%{transform:rotate(3deg) translateY(-4px)}}@media(max-width:720px){header{font-size:22px;padding:12px 0}main{display:block}aside{width:100%;display:flex;align-items:center;justify-content:center}aside svg{width:115px;order:-1}#bubble{margin:0;font-size:15px;padding:12px}#bubble:after{display:none}article{width:100%;padding:20px;margin-top:0}#answers button{font-size:17px;padding:9px;min-height:66px}#track{margin-bottom:20px}select,header button{padding:10px;font-size:14px}#status{margin-top:15px}}
+body{background:linear-gradient(#94d9ff,#ecfaff 67%,#9fbfd2 67%,#98bdd3 69%,#597493 69%)}body:before{background:repeating-linear-gradient(90deg,white 0 70px,transparent 70px 130px) 0 89%/100% 6px no-repeat;opacity:.65}
+#track{position:relative;margin:25px 0 20px}#track:after{content:"🚍";position:absolute;left:var(--bus,0%);top:-11px;font-size:26px;transition:left .4s}
+#status{gap:9px}#status span{font-size:18px;color:#153957}article{padding-bottom:20px}h1{overflow-wrap:anywhere}#answers button{font-size:clamp(16px,2vw,20px)}
+@media(max-width:720px){header{font-size:19px}aside svg{width:146px}#bubble{font-size:14px;max-width:54%}#answers button{padding:7px}article{padding:16px}h1{margin:12px 0 20px}#status{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){#koala{animation:none}}
+</style>
+<header><span>🇬🇧 Koala Express</span><button onclick="list.showModal()">Meine Wörter</button></header>
+<main><aside><div id=bubble>London calling! 🇬🇧</div>
+<svg viewBox="0 0 360 340" aria-hidden="true">
+<g fill="#7396b7"><circle cx="266" cy="145" r="87" fill="none" stroke="#90b3cc" stroke-width="6"/>
+<path d="M266 58V232M179 145H353M204 83L328 207M204 207L328 83M231 260L266 145L302 260" stroke="#90b3cc" stroke-width="4" fill="none"/>
+<circle cx="266" cy="58" r="9"/><circle cx="204" cy="83" r="9"/><circle cx="328" cy="83" r="9"/><circle cx="353" cy="145" r="7"/><circle cx="328" cy="207" r="9"/></g>
+<path fill="#d69244" d="M23 265V98H77V265Z"/><path fill="#206374" d="M17 100L38 53H62L83 100ZM38 53L50 4L62 53Z"/><circle cx="50" cy="129" r="23" fill="#fff5ce" stroke="#ab642c" stroke-width="4"/><path d="M50 113V129L62 135" fill="none" stroke="#153957" stroke-width="4"/>
+<ellipse cx="180" cy="310" rx="162" ry="13" fill="#335473" opacity=".22"/>
+<rect x="34" y="126" width="290" height="170" rx="22" fill="#ec3547"/>
+<rect x="49" y="141" width="260" height="59" rx="11" fill="#183955"/>
+<g fill="#b9edff"><rect x="55" y="147" width="56" height="47" rx="6"/><rect x="118" y="147" width="56" height="47" rx="6"/><rect x="181" y="147" width="56" height="47" rx="6"/><rect x="244" y="147" width="59" height="47" rx="6"/></g>
+<g transform="translate(177 110)"><g id="koala" stroke="#293e56" stroke-width="4">
+<path fill="#244983" d="M-59 89Q-58 33 0 34Q57 33 59 89Z"/>
+<g fill="#97aaba"><circle cx="-62" cy="-9" r="33"/><circle cx="62" cy="-9" r="33"/></g>
+<g fill="#ffc2be" stroke="none"><circle cx="-62" cy="-9" r="21"/><circle cx="62" cy="-9" r="21"/></g>
+<path fill="#b9c9d4" d="M-67 13Q-64 -51 0 -49Q64 -51 67 13Q72 60 0 61Q-72 60 -67 13Z"/>
+<ellipse cy="32" rx="33" ry="25" fill="#f3f5ef" stroke="none"/>
+<g fill="#1d3043" stroke="none"><ellipse cx="-31" cy="10" rx="7" ry="10"/><ellipse cx="31" cy="10" rx="7" ry="10"/><ellipse cy="17" rx="15" ry="20"/></g>
+<g fill="white" stroke="none"><circle cx="-33" cy="7" r="3"/><circle cx="29" cy="7" r="3"/><ellipse cx="-5" cy="9" rx="4" ry="3"/></g>
+<path d="M-10 40Q0 51 10 40" fill="none" stroke-linecap="round"/>
+<path d="M-55 -29Q-86 -64 -13 -75Q52 -83 60 -57L46 -29Z" fill="#e83047"/>
+<path d="M-54 -32Q0 -46 51 -33Q23 -7 -54 -32" fill="#1d3755"/><circle cy="-52" r="10" fill="#ffce55"/>
+<path d="M-15 60L0 68L15 60L14 80L0 72L-15 80Z" fill="#ed3645"/>
+<g fill="#bbcbd5"><ellipse cx="-45" cy="85" rx="18" ry="11"/><ellipse cx="45" cy="85" rx="18" ry="11"/></g>
+</g></g><rect x="35" y="199" width="288" height="85" fill="#ec3547"/><rect x="51" y="210" width="183" height="48" rx="8" fill="#153957"/><text x="142" y="242" fill="white" text-anchor="middle" font-size="24">15 · LONDON</text><rect x="246" y="210" width="78" height="54" rx="8" fill="#a2e3fa" stroke="#153957" stroke-width="6"/><path d="M36 271H322" stroke="#ffb940" stroke-width="6"/>
+<g fill="#b9d1df" stroke="#183452" stroke-width="14"><circle cx="90" cy="293" r="21"/><circle cx="268" cy="293" r="21"/></g><circle cx="314" cy="279" r="9" fill="#fff9ac"/></svg></aside>
+<article><div class=bar><select id=topic aria-label=Thema></select><span id=count></span></div><div id=track></div><div id=ask>Was heißt das auf Deutsch?</div><h1 id=q></h1><div id=answers></div><div id=status role=status></div></article></main>
+<dialog id=list><div class=bar>Meine Wörter<button onclick="list.close()">Schließen</button></div><div id=items></div></dialog>
+<script>const words=[["cloudy", "bew\u00f6lkt"], ["rainy", "regnerisch"], ["stormy", "st\u00fcrmisch"], ["thunderstorm", "Gewitter"], ["thunder", "Donner"], ["lightning", "Blitz"], ["house", "Haus"], ["building", "Geb\u00e4ude"], ["car", "Auto"], ["book", "Buch"], ["puzzle", "Puzzle"], ["game", "Spiel"], ["money", "Geld"], ["How much is it?", "Wie viel kostet es?"], ["It costs \u2026", "Es kostet \u2026"], ["listen", "zuh\u00f6ren"], ["colour", "Farbe"], ["neighbour", "Nachbar"], ["bagpipes", "Dudelsack"], ["national dress", "Tracht"], ["national emblem", "nationales Symbol / Wappen"], ["famous", "ber\u00fchmt"], ["beach", "Strand"], ["lake", "See"], ["mountain", "Berg"], ["get up", "aufstehen"], ["to drive", "fahren"], ["short", "kurz"], ["break", "Pause"], ["to play", "spielen"], ["to learn", "lernen"], ["favourite dish", "Lieblingsessen"]]</script><script>
+const examples=`It’s cloudy in London.
+Put on your wellies! It’s rainy today.
+The sea is stormy.
+There’s a thunderstorm over the castle.
+Can you hear the thunder?
+Look! A flash of lightning!
+Our house has a red door.
+That building looks like a giant egg!
+Our car is smaller than the bus.
+I’m reading a book about dragons.
+Can you solve this puzzle?
+Let’s play a game of football!
+I’ve got some money for the bus.
+I like this teddy. How much is it?
+It costs two pounds.
+Listen to the birds!
+What colour is the bus?
+Our neighbour has a pet rabbit.
+Can you play the bagpipes?
+A kilt is part of Scotland’s national dress.
+The thistle is a national emblem of Scotland.
+London is famous for its red buses.
+Let’s build a castle on the beach!
+Is there a monster in the lake?
+Ben Nevis is a mountain in Scotland.
+I get up at seven o’clock.
+I’d love to drive a big red bus!
+It’s a short walk to school.
+We eat apples at break time.
+We like to play in the park.
+I want to learn a magic trick.
+My favourite dish is fish and chips.`.split('\n')
+const $=id=>document.getElementById(id),groups=['Alles gemischt','Wetter','Spielzeug','Schottland','Schultag'],group=i=>i<9?1:i<17?2:i<25?3:4,ids=words.map((_,i)=>i)
+let learned=[],round,pos,miss,again=[],pool=[]
+try{learned=JSON.parse(localStorage.pippa||'[]')}catch{}
+groups.forEach((g,i)=>$('topic').add(new Option(g,i)))
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(i,example=false){if(window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(example?examples[i]:words[i][0]);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}}
+function speaker(i,example=false){return window.speechSynthesis?'<button class=sound aria-label="Anhören" onclick="say('+i+','+example+')"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 8Q19 12 15 16M18 5Q25 12 18 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>':''}
+function book(){$('items').innerHTML=groups.slice(1).map((g,k)=>'<details><summary>'+g+'</summary>'+ids.filter(i=>group(i)==k+1).map(i=>'<p>'+speaker(i)+' '+(learned.includes(i)?'✓ ':'')+'<b>'+words[i][0]+'</b> · '+words[i][1]+'</p>').join('')+'</details>').join('')}
+function start(){let all=ids.filter(i=>!+$('topic').value||group(i)==$('topic').value)
+if(pool.length<5)pool.push(...shuffle(all.slice()).sort((a,b)=>learned.includes(a)-learned.includes(b)))
+round=[...new Set([...again,...pool])].slice(0,5);pool=pool.filter(i=>!round.includes(i));pos=0;again=[];show()}
+$('topic').onchange=()=>{again=[];pool=[];start()}
+function show(){miss=false;let i=round[pos],a=$('answers'),s=$('status')
+$('count').textContent=pos<5?'Stopp '+(pos+1)+' von 5':'5 von 5'
+$('track').innerHTML=Array.from({length:5},(_,k)=>'<i class="'+(k<pos?'on':'')+'"></i>').join('')
+a.innerHTML='';s.innerHTML='';$('track').style.setProperty('--bus',pos*18+'%')
+if(pos==5){$('ask').textContent='Well done, Koalaklasse!';$('q').textContent='Tour geschafft! 🐨';$('bubble').textContent='Cheerio! 👋';a.innerHTML='<div style="grid-column:span 2">'+(5-again.length)+' von 5 auf Anhieb richtig<p>'+ (again.length?'Diese Wörter üben wir gleich noch einmal.<br>'+again.map(j=>words[j].join(' · ')).join('<br>'):'Alle gleich beim ersten Versuch!')+'</p></div>';s.innerHTML='<button class=next onclick="start()">Nächste Tour →</button>';return}
+$('ask').textContent='Was heißt das auf Deutsch?';$('q').innerHTML=words[i][0]+' '+speaker(i)
+$('bubble').textContent=pos?'Next stop! Weiter geht’s!':'London calling! 🇬🇧'
+s.textContent='Tippe auf die passende Antwort.'
+shuffle([i,...shuffle(ids.filter(j=>j!=i&&group(j)==group(i))).slice(0,3)]).forEach(j=>{
+let b=document.createElement('button');b.textContent=words[j][1];a.append(b);b.onclick=()=>{
+if(i!=j){miss=true;b.disabled=true;b.className='bad';s.textContent=words[j][1]+' heißt „'+words[j][0]+'“. Versuch’s noch mal!';$('bubble').textContent='Du schaffst das!';return}
+b.className='good';Array.from(a.children).forEach(x=>x.disabled=true)
+if(miss)again.push(i);else if(!learned.includes(i))learned.push(i)
+try{localStorage.pippa=JSON.stringify(learned)}catch{}
+book();$('bubble').textContent=['Brilliant! ⭐','Well done!','Lovely!','Spot on!','Fantastic!'][pos];$('track').children[pos].className='on'
+$('track').style.setProperty('--bus',(pos+1)*18+'%')
+s.innerHTML='<span lang="en-GB">'+examples[i]+' '+speaker(i,true)+'</span><button class=next onclick="pos++;show()">'+(pos==4?'Zum Ergebnis':'Weiter')+' →</button>'
+}})
+}
+book();start()
+</script></html>
