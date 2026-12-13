@@ -35,7 +35,7 @@ body{background:linear-gradient(#94d9ff,#ecfaff 67%,#9fbfd2 67%,#98bdd3 69%,#597
 <g fill="#bbcbd5"><ellipse cx="-45" cy="85" rx="18" ry="11"/><ellipse cx="45" cy="85" rx="18" ry="11"/></g>
 </g></g><rect x="35" y="199" width="288" height="85" fill="#ec3547"/><rect x="51" y="210" width="183" height="48" rx="8" fill="#153957"/><text x="142" y="242" fill="white" text-anchor="middle" font-size="24">15 · LONDON</text><rect x="246" y="210" width="78" height="54" rx="8" fill="#a2e3fa" stroke="#153957" stroke-width="6"/><path d="M36 271H322" stroke="#ffb940" stroke-width="6"/>
 <g fill="#b9d1df" stroke="#183452" stroke-width="14"><circle cx="90" cy="293" r="21"/><circle cx="268" cy="293" r="21"/></g><circle cx="314" cy="279" r="9" fill="#fff9ac"/></svg></aside>
-<article><div class=bar><select id=topic aria-label=Thema></select><span id=count></span></div><div id=track></div><div id=ask>Was heißt das auf Deutsch?</div><h1 id=q></h1><div id=answers></div><div id=status role=status></div><label style="display:inline-flex;align-items:center;font-size:15px;gap:6px;color:#42718b;cursor:pointer;padding:7px"><input type=checkbox id=recorded style="width:19px;height:19px;accent-color:#0978ae">MP3-Ton</label><div id=audioNote role=status></div></article></main>
+<article><div class=bar><select id=topic aria-label=Thema></select><span id=count></span></div><div id=track></div><div id=ask>Was heißt das auf Deutsch?</div><h1 id=q></h1><div id=answers></div><div id=status role=status></div><div id=audioNote role=status></div></article></main>
 <dialog id=list><div class=bar>Meine Wörter<button onclick="list.close()">Schließen</button></div><div id=items></div></dialog>
 <script src="audio.js?v=emma1"></script><script>const words=[["cloudy", "bew\u00f6lkt"], ["rainy", "regnerisch"], ["stormy", "st\u00fcrmisch"], ["thunderstorm", "Gewitter"], ["thunder", "Donner"], ["lightning", "Blitz"], ["house", "Haus"], ["building", "Geb\u00e4ude"], ["car", "Auto"], ["book", "Buch"], ["puzzle", "Puzzle"], ["game", "Spiel"], ["money", "Geld"], ["How much is it?", "Wie viel kostet es?"], ["It costs \u2026", "Es kostet \u2026"], ["listen", "zuh\u00f6ren"], ["colour", "Farbe"], ["neighbour", "Nachbar"], ["bagpipes", "Dudelsack"], ["national dress", "Tracht"], ["national emblem", "nationales Symbol / Wappen"], ["famous", "ber\u00fchmt"], ["beach", "Strand"], ["lake", "See"], ["mountain", "Berg"], ["get up", "aufstehen"], ["to drive", "fahren"], ["short", "kurz"], ["break", "Pause"], ["to play", "spielen"], ["to learn", "lernen"], ["favourite dish", "Lieblingsessen"]]</script><script>
 const examples=`It’s cloudy in London.
@@ -75,35 +75,16 @@ let score=0,learned=[],round,pos,miss,again=[],pool=[]
 try{learned=JSON.parse(localStorage.pippa||'[]')}catch{}
 groups.forEach((g,i)=>$('topic').add(new Option(g,i)))
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const player=new Audio(), synth=window.speechSynthesis
-let utterance,serial=0
-const mode=$('recorded')
-mode.checked=!synth||/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
-try{if(synth&&localStorage.koalaAudio)mode.checked=localStorage.koalaAudio==='mp3'}catch{}
-mode.disabled=!synth
-mode.onchange=()=>{try{localStorage.koalaAudio=mode.checked?'mp3':'voice'}catch{}}
+const player=new Audio()
+let serial=0
 function say(i,example=false){
  const n=++serial, note=$('audioNote')
  note.textContent=''
  player.pause()
- if(synth?.speaking||synth?.pending)synth.cancel()
- function mp3(){
- if(n!==serial)return
- const data=window.clips?.[i+(example?32:0)]
- if(!data){if(synth)return voice(false);note.textContent='Ton fehlt. Bitte Seite neu laden.';return}
+ const data=window.clips?.[i+(example?words.length:0)]
+ if(!data){note.textContent='Ton fehlt. Bitte Seite neu laden.';return}
  player.src='data:audio/mpeg;base64,'+data
- player.play().catch(()=>{if(n===serial)note.textContent='Bitte erneut tippen oder MP3 ausschalten.'})
- }
- function voice(fallback){
- utterance=new SpeechSynthesisUtterance(example?examples[i]:words[i][0])
- utterance.lang='en-GB';utterance.rate=.85
- const gb=synth.getVoices().find(v=>v.lang.toLowerCase()==='en-gb')
- if(gb)utterance.voice=gb
- utterance.onerror=()=>{if(n===serial){if(fallback)mp3();else note.textContent='Bitte Seite neu laden.'}}
- if(synth.paused)synth.resume()
- synth.speak(utterance)
- }
- if(mode.checked||!synth)mp3();else voice(true)
+ player.play().catch(()=>{if(n===serial)note.textContent='Bitte noch einmal auf den Lautsprecher tippen.'})
 }
 function speaker(i,example=false){return '<button class=sound aria-label="Anhören" onclick="say('+i+','+example+')"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 8Q19 12 15 16M18 5Q25 12 18 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'}
 function book(){$('items').innerHTML=groups.slice(1).map((g,k)=>'<details><summary>'+g+'</summary>'+ids.filter(i=>group(i)==k+1).map(i=>'<p>'+speaker(i)+' '+(learned.includes(i)?'✓ ':'')+'<b>'+words[i][0]+'</b> · '+words[i][1]+'</p>').join('')+'</details>').join('')}
